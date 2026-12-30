@@ -1,4 +1,3 @@
-
 const mongoose = require("mongoose");
 
 const supplierSchema = new mongoose.Schema(
@@ -9,9 +8,10 @@ const supplierSchema = new mongoose.Schema(
             trim: true
         },
 
-        contactPerson: {
+        material: {
             type: String,
-            required: true
+            required: true,
+            trim: true
         },
 
         email: {
@@ -26,7 +26,7 @@ const supplierSchema = new mongoose.Schema(
             required: true
         },
 
-                address: {
+        address: {
             type: String,
             required: true,
             trim: true,

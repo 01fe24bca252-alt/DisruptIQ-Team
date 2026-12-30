@@ -1,30 +1,29 @@
-
 const mongoose = require("mongoose");
 
 const disruptionSchema = new mongoose.Schema(
     {
         disruptionType: {
             type: String,
-           
-enum: [
-    "Delivery Delay",
-    "Supplier Issue",
-    "Transportation Issue",
-    "Material Shortage",
-    "Other"
-],
-
+            enum: [
+                "Delivery Delay",
+                "Supplier Issue",
+                "Transportation Issue",
+                "Material Shortage",
+                "Other"
+            ],
             required: true
         },
 
         description: {
             type: String,
-            required: true
+            required: true,
+            trim: true
         },
 
-        inventoryItem: {
+        // Link disruption directly to Material
+        material: {
             type: mongoose.Schema.Types.ObjectId,
-            ref: "Inventory",
+            ref: "Material",
             required: true
         },
 
@@ -41,7 +40,13 @@ enum: [
 
         priority: {
             type: String,
-            enum: ["Critical", "High", "Medium", "Low"],
+            enum: [
+                "Critical",
+                "High",
+                "Medium",
+                "Low",
+                "Needs Data Review"
+            ],
             default: "Low"
         },
 
@@ -55,11 +60,11 @@ enum: [
             default: ""
         },
 
+        // Admin assigns an existing team
         assignedTeam: {
-            type: mongoose.Schema.Types.ObjectId,
-            ref: "Team",
-            default: null
-        },
+    type: mongoose.Schema.Types.ObjectId,
+    default: null
+},
 
         status: {
             type: String,

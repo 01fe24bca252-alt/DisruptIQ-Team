@@ -1,8 +1,38 @@
-
 const mongoose = require("mongoose");
+
+// Warehouse-wise stock details
+const stockLocationSchema = new mongoose.Schema(
+    {
+        warehouse: {
+            type: String,
+            required: true,
+            trim: true
+        },
+
+        availableStock: {
+            type: Number,
+            default: 0,
+            min: 0
+        },
+
+        averageDailyUsage: {
+            type: Number,
+            default: 0,
+            min: 0
+        },
+
+        minimumStockLevel: {
+            type: Number,
+            default: 0,
+            min: 0
+        }
+    },
+    { _id: true }
+);
 
 const materialSchema = new mongoose.Schema(
     {
+        // Material Information
         materialName: {
             type: String,
             required: true,
@@ -12,7 +42,8 @@ const materialSchema = new mongoose.Schema(
         materialCode: {
             type: String,
             required: true,
-            unique: true
+            unique: true,
+            trim: true
         },
 
         category: {
@@ -30,11 +61,42 @@ const materialSchema = new mongoose.Schema(
             type: mongoose.Schema.Types.ObjectId,
             ref: "Supplier",
             required: true
+        },
+
+        // Main stock information
+        warehouse: {
+            type: String,
+            default: "Main Warehouse",
+            trim: true
+        },
+
+        availableStock: {
+            type: Number,
+            default: 0,
+            min: 0
+        },
+
+        averageDailyUsage: {
+            type: Number,
+            default: 0,
+            min: 0
+        },
+
+        minimumStockLevel: {
+            type: Number,
+            default: 0,
+            min: 0
+        },
+
+        // Supports multiple warehouses for the same material
+        stockLocations: {
+            type: [stockLocationSchema],
+            default: []
         }
     },
-    { timestamps: true }
+    {
+        timestamps: true
+    }
 );
 
-const Material = mongoose.model("Material", materialSchema);
-
-module.exports = Material;
+module.exports = mongoose.model("Material", materialSchema);

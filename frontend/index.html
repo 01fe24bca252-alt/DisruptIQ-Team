@@ -37,47 +37,130 @@
         </div>
     </section>
 
-    <!-- LOGIN PAGE -->
-    <section id="loginPage" class="login-container">
-        <div class="login-box">
-            <h1>DisruptIQ</h1>
-            <p>Supply Chain Intelligence System</p>
+    
+<!-- LOGIN PAGE -->
+<section id="loginPage" class="login-container">
 
-            <h2>Welcome Back</h2>
-            <p>Login to your department</p>
+    <!-- LEFT SIDE: BRANDING -->
+    <div class="login-hero">
+
+        <div class="brand">
+            <div class="brand-icon">D</div>
+            <div>
+                <h1>Disrupt<span>IQ</span></h1>
+                <p>SUPPLY CHAIN INTELLIGENCE SYSTEM</p>
+            </div>
+        </div>
+
+        <div class="hero-content">
+            <span class="hero-tag">SMARTER SUPPLY CHAIN MANAGEMENT</span>
+
+            <h2>
+                Smarter Insights.<br>
+                Stronger <span>Supply Chain.</span>
+            </h2>
+
+            <p>
+                Monitor disruptions, manage materials,
+                coordinate teams and maintain supply chain continuity
+                through one centralized platform.
+            </p>
+
+            <div class="feature-list">
+                <div class="feature">
+                    <span>↗</span>
+                    <p>Monitor Disruptions</p>
+                </div>
+
+                <div class="feature">
+                    <span>▦</span>
+                    <p>Manage Materials</p>
+                </div>
+
+                <div class="feature">
+                    <span>⇄</span>
+                    <p>Coordinate Teams</p>
+                </div>
+
+                <div class="feature">
+                    <span>✓</span>
+                    <p>Ensure Continuity</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-footer">
+            DISRUPTIQ · BUILD A RESILIENT SUPPLY CHAIN
+        </div>
+
+    </div>
+
+    <!-- RIGHT SIDE: LOGIN FORM -->
+    <div class="login-form-side">
+
+        <div class="login-box">
+
+            <div class="login-shield">◆</div>
+
+            <h2>Welcome to <span>DisruptIQ</span></h2>
+
+            <p class="login-subtitle">
+                Sign in to access your Supply Chain Dashboard
+            </p>
 
             <form id="loginForm">
-                <label>Select Login Type</label>
+
+                <label for="loginRole">Select Login Type</label>
 
                 <select id="loginRole" required>
                     <option value="">Select Department</option>
                     <option value="Admin">Admin</option>
                     <option value="Supplier">Supplier Department</option>
-                    <option value="Material">Material Department</option>
                     <option value="Inventory">Inventory Department</option>
-                    <option value="Disruption">Disruption Department</option>
-                    <option value="Team">Team Department</option>
+<option value="Production">Production Department</option>
                 </select>
 
-                <label>Email Address</label>
-                <input type="email" id="loginEmail" placeholder="Enter your email" required>
+                <label for="loginEmail">Email Address</label>
 
-                <label>Password</label>
-                <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                <input
+                    type="email"
+                    id="loginEmail"
+                    placeholder="Enter your email address"
+                    required
+                >
 
-                <button type="submit">Login</button>
+                <label for="loginPassword">Password</label>
+
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button type="submit">Sign In →</button>
 
                 <p id="loginMessage"></p>
 
-                <p>
+                <div class="register-link">
                     First time here?
                     <a href="#" onclick="showAdminRegistration(); return false;">
                         Set up Admin Account
                     </a>
-                </p>
+                </div>
+
             </form>
+
+            <div class="login-bottom">
+                Secure Department Access · DisruptIQ
+            </div>
+
         </div>
-    </section>
+
+    </div>
+
+</section>
+
 
     <!-- MAIN LAYOUT -->
     <div class="layout">
@@ -90,10 +173,8 @@
             <nav>
                 <a href="#" class="active" onclick="showPage('dashboard', this)">Dashboard</a>
                 <a href="#" onclick="showPage('suppliers', this)">Suppliers</a>
-                <a href="#" onclick="showPage('materials', this)">Materials</a>
-                <a href="#" onclick="showPage('inventory', this)">Inventory</a>
-                <a href="#" onclick="showPage('disruptions', this)">Disruptions</a>
-                <a href="#" onclick="showPage('teams', this)">Teams</a>
+                <a href="#" onclick="showPage('materials', this)">Inventory</a>
+<a href="#" onclick="showPage('production', this)">Production</a>
                 <a href="#" onclick="showPage('users', this)">User Management</a>
                 <a href="#" onclick="logoutUser()">Logout</a>
             </nav>
@@ -107,260 +188,887 @@
                     <h1 id="pageTitle">Dashboard</h1>
                     <p>Monitor and manage your supply chain operations.</p>
                 </div>
-                <div class="admin">Admin</div>
+                <div class="admin" id="loggedInDepartment">Admin</div>
             </header>
 
             <!-- DASHBOARD -->
             
+<!-- ADMIN DASHBOARD -->
 <section id="dashboard" class="page">
-    <h2>Supply Chain Overview</h2>
 
-    <!-- Summary Cards -->
-    <div class="cards">
-        <div class="card">
-            <p>Total Suppliers</p>
-            <h2 id="supplierCount">0</h2>
+    <!-- Dashboard Welcome -->
+    <div class="dashboard-welcome">
+        <div class="welcome-icon">✓</div>
+        <div>
+            <h1>Welcome, Admin!</h1>
+            <p>Monitor, manage and keep your supply chain resilient.</p>
         </div>
-
-        <div class="card">
-            <p>Total Materials</p>
-            <h2 id="materialCount">0</h2>
-        </div>
-
-        <div class="card">
-            <p>Inventory Items</p>
-            <h2 id="inventoryCount">0</h2>
-        </div>
-
-        <div class="card">
-            <p>Total Disruptions</p>
-            <h2 id="disruptionCount">0</h2>
-        </div>
+        <div class="welcome-tag">SUPPLY CHAIN MONITORING</div>
     </div>
 
-    <!-- Disruption Priority Overview -->
-    <div class="panel">
-        <h3>Disruption Priority Overview</h3>
-        <div id="dashboardPriority">
-            Loading disruption priorities...
+    
+<div class="dashboard-cards circular-kpi-grid">
+
+    <div class="circular-kpi suppliers-kpi">
+        <div class="kpi-ring">
+            <div class="kpi-ring-inner">
+                <span class="kpi-icon">▣</span>
+                <h2 id="supplierCount">0</h2>
+                <small>SUPPLIERS</small>
+            </div>
         </div>
+        <p>Total Suppliers</p>
+        <span class="kpi-caption">Registered partners</span>
+    </div>
+
+    <div class="circular-kpi materials-kpi">
+        <div class="kpi-ring">
+            <div class="kpi-ring-inner">
+                <span class="kpi-icon">⬡</span>
+                <h2 id="materialCount">0</h2>
+                <small>MATERIALS</small>
+            </div>
+        </div>
+        <p>Total Materials</p>
+        <span class="kpi-caption">Registered resources</span>
+    </div>
+
+    <div class="circular-kpi stock-kpi">
+        <div class="kpi-ring">
+            <div class="kpi-ring-inner">
+                <span class="kpi-icon">▤</span>
+                <h2 id="stockLocationCount">0</h2>
+                <small>LOCATIONS</small>
+            </div>
+        </div>
+        <p>Stock Locations</p>
+        <span class="kpi-caption">Warehouse coverage</span>
+    </div>
+
+    <div class="circular-kpi disruptions-kpi">
+        <div class="kpi-ring">
+            <div class="kpi-ring-inner">
+                <span class="kpi-icon">⚠</span>
+                <h2 id="disruptionCount">0</h2>
+                <small>DISRUPTIONS</small>
+            </div>
+        </div>
+        <p>Total Disruptions</p>
+        <span class="kpi-caption">Recorded incidents</span>
+    </div>
+
+</div>
+
+    <!-- Priority and Assignment -->
+    <div class="dashboard-grid">
+
+        <div class="dashboard-panel">
+            <div class="dashboard-panel-heading">
+                <h3>⚠ Priority Overview</h3>
+            </div>
+
+            <div id="dashboardPriority">
+                Loading disruption priorities...
+            </div>
+        </div>
+
+        <div class="dashboard-panel">
+            <div class="dashboard-panel-heading">
+                <h3>👥 Team Assignment</h3>
+            </div>
+
+            <div id="dashboardDisruptionAssignments">
+                Loading disruption assignments...
+            </div>
+        </div>
+
     </div>
 
     <!-- Recent Disruptions -->
-    <div class="panel">
-        <h3>Recent Disruptions</h3>
+    <div class="dashboard-panel dashboard-full-panel">
+        <div class="dashboard-panel-heading">
+            <h3>⚡ Recent Disruptions</h3>
+        </div>
+
         <div id="recentDisruptions">
             Loading recent disruptions...
         </div>
     </div>
 
-    <!-- Inventory Alerts -->
-    <div class="panel">
-        <h3>Low Stock Alerts</h3>
-        <div id="inventoryAlerts">
-            Loading inventory alerts...
+    <!-- Stock Alerts -->
+    <div class="dashboard-panel dashboard-full-panel">
+        <div class="dashboard-panel-heading">
+            <h3>📦 Low Stock Alerts</h3>
+        </div>
+
+        <div id="stockAlerts">
+            Loading stock alerts...
         </div>
     </div>
 
-    <!-- Welcome Section -->
-    <div class="panel">
-        <h3>Welcome to DisruptIQ</h3>
+<!-- STOCK MOVEMENT MIS REPORT -->
+<div class="dashboard-panel dashboard-full-panel">
+    <div class="dashboard-panel-heading">
+        <h3>Stock Movement & Inventory MIS</h3>
+        <p>Overview of received, defective, consumed and remaining stock.</p>
+    </div>
+
+    <div class="module-summary stock-mis-cards">
+
+        <div class="module-summary-card">
+            <span>📥</span>
+            <div>
+                <p>Total Received Stock</p>
+                <h3 id="misReceivedStock">0</h3>
+            </div>
+        </div>
+
+        <div class="module-summary-card">
+            <span>⚠️</span>
+            <div>
+                <p>Total Defective Stock</p>
+                <h3 id="misDefectiveStock">0</h3>
+            </div>
+        </div>
+
+        <div class="module-summary-card">
+            <span>🏭</span>
+            <div>
+                <p>Production Consumption</p>
+                <h3 id="misConsumedStock">0</h3>
+            </div>
+        </div>
+
+        <div class="module-summary-card">
+            <span>📦</span>
+            <div>
+                <p>Remaining Usable Stock</p>
+                <h3 id="misRemainingStock">0</h3>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- STOCK MOVEMENT GRAPH -->
+<div class="dashboard-panel dashboard-full-panel">
+    <div class="dashboard-panel-heading">
+        <h3>Inventory Stock Movement</h3>
+        <p>Graphical comparison of stock received, defective, consumed and remaining.</p>
+    </div>
+
+    <div id="stockMovementChart" class="stock-mis-chart">
+        Loading stock movement report...
+    </div>
+</div>
+
+<!-- WAREHOUSE STOCK GRAPH -->
+<div class="dashboard-panel dashboard-full-panel">
+    <div class="dashboard-panel-heading">
+        <h3>Warehouse-wise Available Stock</h3>
+        <p>Compare usable stock across warehouse locations.</p>
+    </div>
+
+    <div id="warehouseStockChart" class="stock-mis-chart">
+        Loading warehouse stock report...
+    </div>
+</div>
+
+
+<!-- SUPPLY REQUEST STATUS CHART -->
+<div class="dashboard-panel dashboard-full-panel">
+
+    <div class="dashboard-panel-heading">
+        <h3>📈 Supply Request Status Distribution</h3>
+        <p>Visual summary of requests by their current status.</p>
+    </div>
+
+    <div id="supplyRequestChart"
+         style="width:100%; min-height:280px;">
+    </div>
+
+</div>
+<!-- RECENT SUPPLY REQUESTS -->
+<div class="dashboard-panel dashboard-full-panel">
+
+    <div class="dashboard-panel-heading">
+        <h3>🕒 Recent Supply Requests</h3>
+        <p>Latest five supply requests submitted to suppliers.</p>
+    </div>
+
+    <div id="recentSupplyRequests">
+        Loading recent requests...
+    </div>
+
+</div>
+<!-- ADMIN: SUPPLY REQUEST MANAGEMENT -->
+<div class="dashboard-panel dashboard-full-panel">
+
+    <div class="dashboard-panel-heading">
+        <h3>📦 Create Supply Request</h3>
+        <p>Send material requirements to suppliers.</p>
+    </div>
+
+    <form id="supplyRequestForm">
+
+        <div class="form-field">
+            <label for="requestSupplier">Supplier</label>
+            <select id="requestSupplier" required>
+                <option value="">Select Supplier</option>
+            </select>
+        </div>
+
+        <div class="form-field">
+            <label for="requestMaterial">Material</label>
+            <input
+    type="text"
+    id="requestMaterial"
+    placeholder="Enter material name"
+    required>
+        </div>
+
+        <div class="form-field">
+            <label for="requestedQuantity">Requested Quantity</label>
+            <input type="number" id="requestedQuantity"
+                min="1" placeholder="Enter quantity" required>
+        </div>
+
+        <div class="form-field">
+            <label for="requiredDeliveryDate">Required Delivery Date</label>
+            <input type="date" id="requiredDeliveryDate" required>
+        </div>
+
+        <div class="form-field">
+            <label for="deliveryLocation">Delivery Location</label>
+            <input type="text" id="deliveryLocation"
+                placeholder="Enter delivery location" required>
+        </div>
+
+        <div class="form-field">
+            <label for="requestInstructions">Additional Instructions</label>
+            <textarea id="requestInstructions"
+                placeholder="Enter additional instructions"></textarea>
+        </div>
+
+        <button type="submit">Send Supply Request</button>
+
+        <p id="supplyRequestMessage"></p>
+
+    </form>
+</div>
+
+<!-- SUPPLY REQUEST RECORDS -->
+<div class="dashboard-panel dashboard-full-panel">
+
+    <div class="dashboard-panel-heading">
+        <div>
+            <h3>📦 Supply Request Management</h3>
+            <p>Monitor supplier responses and track material delivery progress.</p>
+        </div>
+    </div>
+
+    <div class="supply-request-summary">
+
+        <div class="request-summary-card pending-card">
+            <span>Pending Requests</span>
+            <h2 id="pendingRequestCount">0</h2>
+        </div>
+
+        <div class="request-summary-card accepted-card">
+            <span>Accepted Requests</span>
+            <h2 id="acceptedRequestCount">0</h2>
+        </div>
+
+        <div class="request-summary-card progress-card">
+            <span>In Progress</span>
+            <h2 id="progressRequestCount">0</h2>
+        </div>
+
+        <div class="request-summary-card delivered-card">
+            <span>Delivered</span>
+            <h2 id="deliveredRequestCount">0</h2>
+        </div>
+
+    </div>
+
+    <div class="supply-request-table-section">
+        <h4>All Supply Requests</h4>
+
+        <div id="supplyRequestList">
+            Loading supply requests...
+        </div>
+    </div>
+
+</div>
+    <!-- Welcome Information -->
+    <div class="dashboard-footer-panel">
+        <h3>About DisruptIQ</h3>
         <p>
-            DisruptIQ helps monitor suppliers, materials, inventory
-            and supply chain disruptions through centralized
-            reporting and rule-based intelligence.
+            DisruptIQ helps monitor suppliers, materials, stock levels
+            and supply chain disruptions through centralized reporting
+            and rule-based intelligence.
         </p>
     </div>
+
 </section>
 
 
-            <!-- SUPPLIERS -->
-            <section id="suppliers" class="page hidden">
-                <h2>Supplier Management</h2>
+<!-- SUPPLIER MANAGEMENT -->
+<section id="suppliers" class="page hidden">
 
-                <form id="supplierForm">
-                    <input type="text" id="supplierName" placeholder="Supplier Name" required>
-                    <input type="text" id="contactPerson" placeholder="Contact Person" required>
-                    <input type="email" id="supplierEmail" placeholder="Email" required>
-                    <input type="tel" id="supplierPhone" placeholder="Phone" required>
-                    <input type="text" id="supplierAddress" placeholder="Address" required>
+    <div class="module-welcome">
+        <div>
+            <span class="module-tag">SUPPLY CHAIN MANAGEMENT</span>
+            <h2>Supplier Management</h2>
+            <p>Manage supplier information and maintain supplier records.</p>
+        </div>
+        <div class="module-icon">🏢</div>
+    </div>
 
-                    <button type="submit">Add Supplier</button>
-                </form>
+    <div class="module-summary">
+        <div class="module-summary-card">
+            <span>🏢</span>
+            <div>
+                <p>Supplier Records</p>
+                <h3 id="supplierModuleCount">Active Directory</h3>
+            </div>
+        </div>
+        <div class="module-summary-card">
+            <span>✓</span>
+            <div>
+                <p>Management</p>
+                <h3>Centralized</h3>
+            </div>
+        </div>
+    </div>
 
-                <div class="panel">
-                    <h3>Supplier List</h3>
-                    <div id="supplierList">Loading suppliers...</div>
-                </div>
-            </section>
+    <div class="module-panel">
+        <div class="module-panel-heading">
+            <div>
+                <h3>Add New Supplier</h3>
+                <p>Enter the supplier's details below.</p>
+            </div>
+            <span>＋</span>
+        </div>
 
-            <!-- MATERIALS -->
-            <section id="materials" class="page hidden">
-                <h2>Material Management</h2>
+        
+<form id="supplierForm" class="module-form">
 
-                <form id="materialForm">
-                    <input type="text" id="materialName" placeholder="Material Name" required>
-                    <input type="text" id="materialCode" placeholder="Material Code" required>
-                    <input type="text" id="materialCategory" placeholder="Category" required>
+    <div class="form-field">
+        <label for="supplierName">Supplier Name</label>
+        <input type="text" id="supplierName"
+            placeholder="Enter supplier name" required>
+    </div>
 
-                    <select id="materialCriticality" required>
-                        <option value="">Select Criticality</option>
-                        <option value="Critical">Critical</option>
-                        <option value="High">High</option>
-                        <option value="Medium">Medium</option>
-                        <option value="Low">Low</option>
-                    </select>
+    <div class="form-field">
+        <label for="supplierEmail">Email Address</label>
+        <input type="email" id="supplierEmail"
+            placeholder="Enter email address" required>
+    </div>
 
-                    <select id="materialSupplier" required>
-                        <option value="">Select Supplier</option>
-                    </select>
+    <div class="form-field">
+        <label for="supplierPhone">Phone Number</label>
+        <input type="text" id="supplierPhone"
+            placeholder="Enter phone number" required>
+    </div>
 
-                    <button type="submit">Add Material</button>
-                </form>
+    <div class="form-field">
+        <label for="supplierMaterial">Material</label>
+        <input type="text" id="supplierMaterial"
+            placeholder="Enter supplied material" required>
+    </div>
 
-                <div class="panel">
-                    <h3>Material List</h3>
-                    <div id="materialList">Loading materials...</div>
-                </div>
-            </section>
+    <div class="form-field full-width">
+        <label for="supplierAddress">Address</label>
+        <input type="text" id="supplierAddress"
+            placeholder="Enter supplier address" required>
+    </div>
 
-            <!-- INVENTORY -->
-            <section id="inventory" class="page hidden">
-                <h2>Inventory Management</h2>
+    <div class="form-actions">
+        <button type="submit">+ Add Supplier</button>
+    </div>
 
-                <form id="inventoryForm">
-                    <select id="inventoryMaterial" required>
-                        <option value="">Select Material</option>
-                    </select>
+</form>
 
-                    <input type="text" id="warehouse" placeholder="Warehouse Name" required>
+    </div>
+    <!-- SUPPLIER: INCOMING SUPPLY REQUESTS -->
+<div class="module-panel" id="supplierIncomingRequestsPanel">
 
-                    <input type="number" id="availableStock" placeholder="Available Stock" min="0" required>
+    <div class="module-panel-heading">
+        <div>
+            <h3>Incoming Supply Requests</h3>
+            <p>Review and respond to supply requests sent by Admin.</p>
+        </div>
+        <span>📦</span>
+    </div>
 
-                    <input type="number" id="dailyUsage" placeholder="Average Daily Usage" min="0.01" step="0.01" required>
+    <div id="supplierSupplyRequestList" class="table-container">
+        Loading incoming requests...
+    </div>
 
-                    <input type="number" id="minimumStock" placeholder="Minimum Stock Level" min="0" required>
+</div>
 
-                    <button type="submit">Add Inventory</button>
-                </form>
+    <div class="module-panel supplier-records">
+        <div class="module-panel-heading">
+            <div>
+                <h3>Registered Suppliers</h3>
+                <p>View all supplier records in the system.</p>
+            </div>
+            <span>▤</span>
+        </div>
 
-                <div class="panel">
-                    <h3>Inventory List</h3>
-                    <div id="inventoryList">Loading inventory...</div>
-                </div>
-            </section>
+        <div id="supplierList" class="table-container">
+            Loading suppliers...
+        </div>
+    </div>
 
-            <!-- DISRUPTIONS -->
-            <section id="disruptions" class="page hidden">
-                <h2>Disruption Management</h2>
+</section>
 
-                <form id="disruptionForm">
-                    <select id="disruptionType" required>
-                        <option value="">Select Disruption Type</option>
-                        <option value="Delivery Delay">Delivery Delay</option>
-                        <option value="Supplier Issue">Supplier Issue</option>
-                        <option value="Transportation Issue">Transportation Issue</option>
-                        <option value="Material Shortage">Material Shortage</option>
-                        <option value="Other">Other</option>
-                    </select>
+<!-- MATERIAL MANAGEMENT -->
+<section id="materials" class="page hidden">
 
-                    <input
-                        type="number"
-                        id="expectedDelayDays"
-                        placeholder="Expected Delay (Days)"
-                        min="0"
-                        step="0.1"
-                        required
-                    >
+    <div class="module-welcome">
+        <div>
+            <span class="module-tag">SUPPLY CHAIN MANAGEMENT</span>
+            <h2>Material Management</h2>
+            <p>Manage materials, supplier details and warehouse stock information.</p>
+        </div>
+        <div class="module-icon">📦</div>
+    </div>
 
-                    <input
-                        type="text"
-                        id="disruptionDescription"
-                        placeholder="Describe the disruption"
-                        required
-                    >
+    <div class="module-summary">
+        <div class="module-summary-card">
+            <span>📦</span>
+            <div>
+                <p>Material Records</p>
+                <h3>Centralized</h3>
+            </div>
+        </div>
 
-                    <select id="inventoryItem" required>
-                        <option value="">Select Inventory Item</option>
-                    </select>
+        <div class="module-summary-card">
+            <span>🏭</span>
+            <div>
+                <p>Stock Tracking</p>
+                <h3>Warehouse-wise</h3>
+            </div>
+        </div>
+    </div>
 
-                    <input
-                        type="text"
-                        id="reportedBy"
-                        placeholder="Reported By"
-                        required
-                    >
+    <div class="module-panel">
+        <div class="module-panel-heading">
+            <div>
+                <h3>Register New Material</h3>
+                <p>Enter material, supplier and stock information.</p>
+            </div>
+            <span>＋</span>
+        </div>
 
-                    <button type="submit">Report Disruption</button>
-                </form>
+        <form id="materialForm" class="module-form">
 
-                <div class="panel">
-                    <h3>Reported Disruptions</h3>
-                    <div id="disruptionList">Loading disruptions...</div>
-                </div>
-            </section>
+            <div class="form-field">
+                <label for="materialName">Material Name</label>
+                <input type="text" id="materialName"
+                    placeholder="Enter material name" required>
+            </div>
 
-            <!-- TEAMS -->
-            <section id="teams" class="page hidden">
-                <h2>Team Management</h2>
+            <div class="form-field">
+                <label for="materialCode">Material Code</label>
+                <input type="text" id="materialCode"
+                    placeholder="Enter material code" required>
+            </div>
 
-                <form id="teamForm">
-                    <input type="text" id="teamName" placeholder="Team Name" required>
-                    <input type="text" id="teamLeader" placeholder="Team Leader" required>
-                    <input type="email" id="teamEmail" placeholder="Team Email" required>
-                    <input type="text" id="teamDepartment" placeholder="Department" required>
+            <div class="form-field">
+                <label for="materialCategory">Category</label>
+                <input type="text" id="materialCategory"
+                    placeholder="Enter category" required>
+            </div>
 
-                    <select id="teamAvailability" required>
-                        <option value="">Select Availability</option>
-                        <option value="Available">Available</option>
-                        <option value="Busy">Busy</option>
-                    </select>
+            <div class="form-field">
+                <label for="materialCriticality">Criticality</label>
+                <select id="materialCriticality" required>
+                    <option value="">Select Criticality</option>
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                    <option value="Critical">Critical</option>
+                </select>
+            </div>
 
-                    <button type="submit">Add Team</button>
-                </form>
+            <div class="form-field">
+                <label for="materialSupplier">Supplier</label>
+                <select id="materialSupplier" required>
+                    <option value="">Select Supplier</option>
+                </select>
+            </div>
 
-                <div class="panel">
-                    <h3>Registered Teams</h3>
-                    <div id="teamList">Loading teams...</div>
-                </div>
-            </section>
+            <div class="form-field">
+                <label for="materialWarehouse">Warehouse</label>
+                <input type="text" id="materialWarehouse"
+                    placeholder="Enter warehouse name" required>
+            </div>
 
-            <!-- USER MANAGEMENT -->
-            <section id="users" class="page hidden">
-                <h2>Department Account Management</h2>
+            <div class="form-field">
+                <label for="materialAvailableStock">Available Stock</label>
+                <input type="number" id="materialAvailableStock"
+                    placeholder="Enter available stock" min="0" required>
+            </div>
 
-                <form id="userForm">
-                    <input type="text" id="userName" placeholder="Employee Name" required>
+            <div class="form-field">
+                <label for="materialDailyUsage">Average Daily Usage</label>
+                <input type="number" id="materialDailyUsage"
+                    placeholder="Enter daily usage" min="0" required>
+            </div>
 
-                    <input type="email" id="userEmail" placeholder="Email Address" required>
+            <div class="form-field">
+                <label for="materialMinimumStock">Minimum Stock Level</label>
+                <input type="number" id="materialMinimumStock"
+                    placeholder="Enter minimum stock level" min="0" required>
+            </div>
 
-                    <input
-                        type="password"
-                        id="userPassword"
-                        placeholder="Password (minimum 8 characters)"
-                        minlength="8"
-                        required
-                    >
+            <div class="form-actions">
+                <button type="submit">＋ Register Material</button>
+            </div>
 
-                    <select id="userDepartment" required>
-                        <option value="">Select Department</option>
-                        <option value="Supplier">Supplier</option>
-                        <option value="Material">Material</option>
-                        <option value="Inventory">Inventory</option>
-                        <option value="Disruption">Disruption</option>
-                        <option value="Team">Team</option>
-                    </select>
+        </form>
+    </div>
 
-                    <button type="submit">Create Department Account</button>
+    
+    <!-- STOCK RECEIPT FORM -->
+    <div class="module-panel">
+        <div class="module-panel-heading">
+            <div>
+                <h3>Record Incoming Stock</h3>
+                <p>Record supplier deliveries and separate defective materials from usable stock.</p>
+            </div>
+            <span>📥</span>
+        </div>
 
-                    <p id="userMessage"></p>
-                </form>
+        <form id="stockReceiptForm" class="module-form">
 
-                <div class="panel">
-                    <h3>Registered Department Users</h3>
-                    <div id="userList">Loading users...</div>
-                </div>
-            </section>
+            <div class="form-field">
+                <label for="receiptMaterial">Material</label>
+                <select id="receiptMaterial" required>
+                    <option value="">Select Material</option>
+                </select>
+            </div>
+
+            <div class="form-field">
+                <label for="receiptWarehouse">Warehouse</label>
+                <select id="receiptWarehouse" required>
+                    <option value="">Select Material First</option>
+                </select>
+            </div>
+
+            <div class="form-field">
+                <label for="receivedQuantity">Received Quantity</label>
+                <input type="number" id="receivedQuantity"
+                    min="0.01" step="0.01"
+                    placeholder="Enter received quantity" required>
+            </div>
+
+            <div class="form-field">
+                <label for="defectiveQuantity">Defective Quantity</label>
+                <input type="number" id="defectiveQuantity"
+                    min="0" step="0.01" value="0" required>
+            </div>
+
+            <div class="form-field">
+                <label for="deliveryReference">Delivery Reference</label>
+                <input type="text" id="deliveryReference"
+                    placeholder="Enter invoice / delivery number" required>
+            </div>
+
+            <div class="form-field">
+                <label for="receiptRemarks">Remarks</label>
+                <input type="text" id="receiptRemarks"
+                    placeholder="Enter delivery remarks">
+            </div>
+
+            <div class="form-actions">
+                <button type="submit">＋ Record Stock Receipt</button>
+            </div>
+
+        </form>
+    </div>
+
+    <!-- STOCK RECEIPT HISTORY -->
+    <div class="module-panel">
+        <div class="module-panel-heading">
+            <div>
+                <h3>Stock Receipt History</h3>
+                <p>Track received, defective and usable quantities.</p>
+            </div>
+            <span>📋</span>
+        </div>
+
+        <div id="stockReceiptList" class="table-container">
+            Loading stock receipt history...
+        </div>
+    </div>
+
+        <div class="module-panel">
+        <div class="module-panel-heading">
+            <div>
+                <h3>Registered Materials & Stock</h3>
+                <p>View materials and their warehouse-wise stock details.</p>
+            </div>
+            <span>📦</span>
+        </div>
+
+                <div id="materialList" class="table-container">
+            Loading registered materials...
+        </div>
+    </div>
+
+    <!-- PRODUCTION MATERIAL USAGE REPORTS -->
+    <div class="module-panel">
+        <div class="module-panel-heading">
+            <div>
+                <h3>Production Material Usage Reports</h3>
+                <p>Monitor consumed and remaining material quantities and review production reports.</p>
+            </div>
+            <span>◉</span>
+        </div>
+
+        <div id="productionConsumptionList" class="table-container">
+            Loading production usage reports...
+        </div>
+    </div>
+
+</section>
+
+            
+
+           <!-- PRODUCTION MANAGEMENT -->
+<section id="production" class="page hidden">
+
+    <div class="module-welcome">
+        <div>
+            <span class="module-tag">PRODUCTION & MATERIAL CONSUMPTION</span>
+            <h2>Production Management</h2>
+            <p>Record raw material consumption and track production usage.</p>
+        </div>
+        <div class="module-icon">🏭</div>
+    </div>
+
+    <div class="module-summary">
+        <div class="module-summary-card">
+            <span>📦</span>
+            <div>
+                <p>Material Usage</p>
+                <h3>Consumption Records</h3>
+            </div>
+        </div>
+
+        <div class="module-summary-card">
+    <span>📊</span>
+    <div>
+        <p>Usage Monitoring</p>
+        <h3>Material Tracking</h3>
+    </div>
+</div>
+    </div>
+
+    <div class="module-panel">
+
+        <div class="module-panel-heading">
+            <div>
+                <h3>Record Actual Material Usage</h3>
+                <p>Report raw materials consumed during production.</p>
+            </div>
+            <span>＋</span>
+        </div>
+
+        <form id="productionForm" class="module-form">
+
+            <div class="form-field">
+                <label for="productionMaterial">Raw Material</label>
+                <select id="productionMaterial" required>
+                    <option value="">Select Material</option>
+                </select>
+            </div>
+
+            <div class="form-field">
+                <label for="productionWarehouse">Warehouse</label>
+                <select id="productionWarehouse" required>
+                    <option value="">Select Warehouse</option>
+                </select>
+            </div>
+            <div class="form-field">
+    <label for="productionAvailableStock">Remaining Stock</label>
+    <input
+        type="text"
+        id="productionAvailableStock"
+        placeholder="Select material and warehouse"
+        readonly
+    >
+</div>
+
+            <div class="form-field">
+                <label for="productionQuantity">Quantity Actually Used</label>
+                <input
+                    type="number"
+                    id="productionQuantity"
+                    placeholder="Enter quantity"
+                    min="0.01"
+                    step="0.01"
+                    required
+                >
+            </div>
+
+            <div class="form-field">
+                <label for="productionBatch">Production Batch Number</label>
+                <input
+                    type="text"
+                    id="productionBatch"
+                    placeholder="Enter batch number"
+                    required
+                >
+            </div>
+
+            <div class="form-field full-width">
+                <label for="productionPurpose">Purpose / Remarks</label>
+                <input
+                    type="text"
+                    id="productionPurpose"
+                    placeholder="Enter production details"
+                >
+            </div>
+
+            <div class="form-actions">
+                <button type="submit">＋ Submit Usage Report</button>
+            </div>
+
+        </form>
+
+        </div>
+
+    <!-- PRODUCTION REMAINING STOCK REPORT -->
+    <div class="module-panel">
+        <div class="module-panel-heading">
+            <div>
+                <h3>Remaining Stock Report</h3>
+                <p>View the current available stock in each warehouse after production consumption.</p>
+            </div>
+            <span>📦</span>
+        </div>
+
+        <div id="productionRemainingStockList" class="table-container">
+            Loading remaining stock...
+        </div>
+    </div>
+    <!-- PRODUCTION CONSUMPTION RECORDS -->
+<div class="module-panel">
+    <div class="module-panel-heading">
+        <div>
+            <h3>Consumption Records</h3>
+            <p>View material usage reports submitted by the Production Department.</p>
+        </div>
+        <span>📊</span>
+    </div>
+
+    <div id="productionDepartmentConsumptionList" class="table-container">
+        Loading consumption records...
+    </div>
+</div>
+
+</section>
+<!-- USER MANAGEMENT -->
+<section id="users" class="page hidden">
+
+    <div class="module-welcome user-welcome">
+        <div>
+            <span class="module-tag">ADMINISTRATION & ACCESS CONTROL</span>
+            <h2>User Management</h2>
+            <p>Create and manage department accounts with controlled system access.</p>
+        </div>
+        <div class="module-icon">👥</div>
+    </div>
+
+    <div class="module-summary">
+        <div class="module-summary-card">
+            <span>👤</span>
+            <div>
+                <p>Account Management</p>
+                <h3>Admin Controlled</h3>
+            </div>
+        </div>
+
+        <div class="module-summary-card">
+            <span>🔐</span>
+            <div>
+                <p>Access Management</p>
+                <h3>Department Based</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="module-panel">
+        <div class="module-panel-heading">
+            <div>
+                <h3>Create Department Account</h3>
+                <p>Register a new employee account.</p>
+            </div>
+            <span>＋</span>
+        </div>
+
+        <form id="userForm" class="module-form">
+
+            <div class="form-field">
+                <label for="userName">Employee Name</label>
+                <input type="text" id="userName"
+                    placeholder="Enter employee name" required>
+            </div>
+
+            <div class="form-field">
+                <label for="userEmail">Email Address</label>
+                <input type="email" id="userEmail"
+                    placeholder="Enter email address" required>
+            </div>
+
+            <div class="form-field">
+                <label for="userPassword">Password</label>
+                <input type="password" id="userPassword"
+                    placeholder="Minimum 8 characters"
+                    minlength="8" required>
+            </div>
+
+            <div class="form-field">
+                <label for="userDepartment">Department</label>
+                <select id="userDepartment" required>
+                    <option value="">Select Department</option>
+                    <option value="Supplier">Supplier</option>
+                    <option value="Inventory">Inventory</option>
+<option value="Production">Production</option>
+                </select>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit">＋ Create Account</button>
+            </div>
+
+            <p id="userMessage" class="user-message"></p>
+
+        </form>
+    </div>
+
+    <div class="module-panel">
+        <div class="module-panel-heading">
+            <div>
+                <h3>Registered Department Users</h3>
+                <p>View employee accounts and their assigned departments.</p>
+            </div>
+            <span>▤</span>
+        </div>
+
+        <div id="userList" class="user-list-grid">
+            Loading department users...
+        </div>
+    </div>
+
+</section>
+
+
 
         </main>
     </div>

@@ -1,4 +1,3 @@
-
 const express = require("express");
 const router = express.Router();
 
@@ -8,8 +7,7 @@ const User = require("../models/User");
 const { verifyToken, adminOnly } =
     require("../middleware/authMiddleware");
 
-// ================= CREATE DEPARTMENT USER =================
-
+// CREATE DEPARTMENT USER
 router.post("/", verifyToken, adminOnly, async (req, res) => {
     try {
         const { name, email, password, department } = req.body;
@@ -27,14 +25,12 @@ router.post("/", verifyToken, adminOnly, async (req, res) => {
             });
         }
 
-        // Only allow these departments
-        const allowedDepartments = [
-            "Supplier",
-            "Material",
-            "Inventory",
-            "Disruption",
-            "Team"
-        ];
+       // Only three departments are allowed
+const allowedDepartments = [
+    "Supplier",
+    "Inventory",
+    "Production"
+];
 
         if (!allowedDepartments.includes(department)) {
             return res.status(400).json({
@@ -62,7 +58,7 @@ router.post("/", verifyToken, adminOnly, async (req, res) => {
             email: email.trim().toLowerCase(),
             password: hashedPassword,
             role: "Department User",
-            department: department
+            department
         });
 
         await newUser.save();
@@ -85,8 +81,7 @@ router.post("/", verifyToken, adminOnly, async (req, res) => {
     }
 });
 
-// ================= GET ALL DEPARTMENT USERS =================
-
+// GET ALL DEPARTMENT USERS
 router.get("/", verifyToken, adminOnly, async (req, res) => {
     try {
         const users = await User.find({

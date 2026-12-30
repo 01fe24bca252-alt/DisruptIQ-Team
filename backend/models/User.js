@@ -1,6 +1,24 @@
 
 const mongoose = require("mongoose");
 
+// Teams embedded inside the Admin user document
+
+const teamSchema = new mongoose.Schema(
+    {
+        teamName: {
+            type: String,
+            required: true,
+            trim: true
+        },
+
+        department: {
+            type: String,
+            required: true,
+            trim: true
+        }
+    },
+    { _id: true }
+);
 const userSchema = new mongoose.Schema(
     {
         name: {
@@ -30,15 +48,20 @@ const userSchema = new mongoose.Schema(
 
         department: {
             type: String,
-            enum: [
-                "Supplier",
-                "Material",
-                "Inventory",
-                "Disruption",
-                "Team",
-                null
-            ],
+           enum: ["Supplier", "Inventory", "Production", null],
             default: null
+        },
+
+        // Only Admin users will store teams here
+        teams: {
+            type: [teamSchema],
+            default: [],
+            validate: {
+                validator: function () {
+                    return this.role === "Admin" || this.teams.length === 0;
+                },
+                message: "Only Admin users can have teams."
+            }
         },
 
         isActive: {
